@@ -34,8 +34,8 @@ spec:
         spec:
           containers:
             - name: clickhouse
-              # Указываем конкретную версию ClickHouse (не latest!)
-              image: clickhouse/clickhouse-server:23.8
+              # Указываем конкретную версию ClickHouse 
+              image: clickhouse/clickhouse-server:24.1
               # Ограничения ресурсов
               resources:
                 requests:
