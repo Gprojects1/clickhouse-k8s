@@ -1,0 +1,56 @@
+# Основной манифест для развертывания ClickHouse
+apiVersion: clickhouse.altinity.com/v1
+kind: ClickHouseInstallation
+metadata:
+  name: simple-clickhouse
+  namespace: default
+spec:
+  configuration:
+    # Конфигурация пользователей с паролями
+    users:
+      # Администратор с полным доступом
+      admin/password: "MySecurePassword123"
+      admin/networks/ip: 
+        - "0.0.0.0/0"  # Разрешить доступ со всех IP
+      admin/profile: "default"
+      
+      # Пользователь только для чтения
+      reader/password: "ReadOnlyPass456"
+      reader/profile: "readonly"
+      reader/networks/ip:
+        - "0.0.0.0/0"
+    
+    # Single-node кластер (1 шард, 1 реплика)
+    clusters:
+      - name: simple-cluster
+        layout:
+          shardsCount: 1    # Один шард
+          replicasCount: 1  # Одна реплика (single-node)
+          
+  # Шаблоны для настройки pod'ов
+  templates:
+    podTemplates:
+      - name: clickhouse-pod
+        spec:
+          containers:
+            - name: clickhouse
+              # Указываем конкретную версию ClickHouse (не latest!)
+              image: clickhouse/clickhouse-server:23.8
+              # Ограничения ресурсов
+              resources:
+                requests:
+                  memory: "1Gi"
+                  cpu: "500m"
+                limits:
+                  memory: "2Gi"
+                  cpu: "1000m"
+    
+    # Шаблон для постоянного хранилища данных
+    volumeClaimTemplates:
+      - name: data-volume
+        spec:
+          accessModes:
+            - ReadWriteOnce
+          resources:
+            requests:
+              storage: 5Gi  # 5GB для данных
