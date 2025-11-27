@@ -26,26 +26,26 @@ ClickHouse на Kubernetes
 Развертывание ClickHouse (сначала надо запустить minikube c помощью minikube start)
 ------------------------
 
-Шаг 1: Применить Secret с паролями
+Шаг 1: Применить Secret с паролями  
     kubectl apply -f clickhouse-secret.yaml
 
-Шаг 2: Развернуть ClickHouse
+Шаг 2: Развернуть ClickHouse  
     kubectl apply -f clickhouse.yaml
 
-Шаг 3: Дождаться готовности (2-3 минуты)
-    kubectl get pods -w
+Шаг 3: Дождаться готовности (2-3 минуты)  
+    kubectl get pods -w  
     Дождитесь статуса "Running", затем нажмите Ctrl+C
 
 Проверка статуса
 ----------------
 
-Посмотреть все pod'ы:
+Посмотреть все pod'ы:  
     kubectl get pods
 
-Посмотреть статус ClickHouse Installation:
+Посмотреть статус ClickHouse Installation:  
     kubectl get clickhouseinstallations
 
-Посмотреть логи:
+Посмотреть логи:  
     kubectl logs -l clickhouse.altinity.com/chi=simple-clickhouse -f
 
 Подключение к ClickHouse
