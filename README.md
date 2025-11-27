@@ -27,27 +27,33 @@ ClickHouse на Kubernetes
 ------------------------
 
 Шаг 1: Применить Secret с паролями  
+```bash
     kubectl apply -f clickhouse-secret.yaml
-
+```
 Шаг 2: Развернуть ClickHouse  
+```bash
     kubectl apply -f clickhouse.yaml
-
+```
 Шаг 3: Дождаться готовности (2-3 минуты)  
+```bash
     kubectl get pods -w  
     Дождитесь статуса "Running", затем нажмите Ctrl+C
-
+```
 Проверка статуса
 ----------------
 
 Посмотреть все pod'ы:  
+```bash
     kubectl get pods
-
+```
 Посмотреть статус ClickHouse Installation:  
+```bash
     kubectl get clickhouseinstallations
-
+```
 Посмотреть логи:  
+```bash
     kubectl logs -l clickhouse.altinity.com/chi=simple-clickhouse -f
-
+```
 Подключение к ClickHouse
 -------------------------
 
