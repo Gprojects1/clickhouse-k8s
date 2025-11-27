@@ -23,7 +23,7 @@ ClickHouse на Kubernetes
 3. Minikube - локальный Kubernetes кластер
 4. ClickHouse Operator - управление ClickHouse в K8s
 
-Развертывание ClickHouse
+Развертывание ClickHouse (сначала надо запустить minikube c помощью minikube start)
 ------------------------
 
 Шаг 1: Применить Secret с паролями
